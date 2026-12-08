@@ -1,0 +1,346 @@
+{
+ "fico": {
+  "ratio": [
+   0.5170457761860611,
+   0.5332156419993614,
+   0.5870367373879043
+  ],
+  "cov_share": [
+   0.46225543727123763,
+   0.425446539607506,
+   0.40109147138203805
+  ],
+  "sumS1": [
+   0.9479098436188326,
+   0.8211812919504818,
+   0.9082037357410047
+  ],
+  "analytic_vs_emp": [
+   0.9871541501976285,
+   0.9594861660079053,
+   0.9950592885375494
+  ],
+  "fail": {
+   "PCE-HDMR": [
+    {
+     "disagree_by_conf_quintile": [
+      0.13126491646778043,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share_of_disagreements_in_lowest_quintile": 1.0,
+     "mae_logit_special": 0.00024811087742801496,
+     "mae_logit_regular": 0.11674189465815059,
+     "frac_special": 0.05783938814531549,
+     "disagree_special": 0.0,
+     "disagree_regular": 0.027904616945712835
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.19809069212410502,
+      0.019138755980861243,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.9120879120879121,
+     "mae_logit_special": 0.0008681748333100314,
+     "mae_logit_regular": 0.21007620968486085,
+     "frac_special": 0.0607074569789675,
+     "disagree_special": 0.0,
+     "disagree_regular": 0.04631043256997455
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.16945107398568018,
+      0.0023923444976076554,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.9861111111111112,
+     "mae_logit_special": 6.22439490499671e-05,
+     "mae_logit_regular": 0.1610022211964506,
+     "frac_special": 0.055449330783938815,
+     "disagree_special": 0.0,
+     "disagree_regular": 0.03643724696356275
+    }
+   ],
+   "EBM (GA2M)": [
+    {
+     "disagree_by_conf_quintile": [
+      0.0954653937947494,
+      0.0023923444976076554,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.975609756097561,
+     "mae_logit_special": 0.0018011279253767054,
+     "mae_logit_regular": 0.09726395750441078,
+     "frac_special": 0.05783938814531549,
+     "disagree_special": 0.0,
+     "disagree_regular": 0.020801623541349568
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.18138424821002386,
+      0.011961722488038277,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.9382716049382716,
+     "mae_logit_special": 0.005743350760024387,
+     "mae_logit_regular": 0.2001140966456693,
+     "frac_special": 0.0607074569789675,
+     "disagree_special": 0.0,
+     "disagree_regular": 0.04122137404580153
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.13842482100238662,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share_of_disagreements_in_lowest_quintile": 1.0,
+     "mae_logit_special": 0.002646368592604753,
+     "mae_logit_regular": 0.136046706904128,
+     "frac_special": 0.055449330783938815,
+     "disagree_special": 0.0,
+     "disagree_regular": 0.029352226720647773
+    }
+   ]
+  },
+  "pairs_pce": [
+   [
+    "ExternalRiskEstimate",
+    "PercentTradesWBalance",
+    0.0035312652934821726
+   ],
+   [
+    "AverageMInFile",
+    "PercentTradesNeverDelq",
+    0.0034821845990216293
+   ],
+   [
+    "PercentTradesNeverDelq",
+    "NetFractionRevolvingBurden",
+    0.003430304507972748
+   ],
+   [
+    "ExternalRiskEstimate",
+    "AverageMInFile",
+    0.0029733428558326265
+   ],
+   [
+    "ExternalRiskEstimate",
+    "MSinceMostRecentInqexcl7days",
+    0.0029050980681946067
+   ]
+  ],
+  "pairs_ebm": [
+   [
+    "ExternalRiskEstimate",
+    "NumSatisfactoryTrades",
+    0.00367536274492225
+   ],
+   [
+    "AverageMInFile",
+    "NetFractionRevolvingBurden",
+    0.002602161972108677
+   ],
+   [
+    "PercentTradesNeverDelq",
+    "NetFractionRevolvingBurden",
+    0.0025225129530736783
+   ],
+   [
+    "PercentTradesNeverDelq",
+    "MSinceMostRecentInqexcl7days",
+    0.0023029018289560865
+   ],
+   [
+    "ExternalRiskEstimate",
+    "MSinceMostRecentInqexcl7days",
+    0.001738013599690305
+   ]
+  ],
+  "n_cand": [
+   851,
+   851,
+   851
+  ],
+  "n_comp": [
+   198,
+   226,
+   228
+  ],
+  "runtime": [
+   183.7,
+   50.7,
+   67.7
+  ]
+ },
+ "readmission": {
+  "ratio": [
+   0.7341728457007587,
+   0.6870062012901318,
+   0.7200669072231486
+  ],
+  "cov_share": [
+   0.2541757521504028,
+   0.32152814760877835,
+   0.29161674664480075
+  ],
+  "sumS1": [
+   0.8575141061819368,
+   0.8920622873392101,
+   0.8653846169555311
+  ],
+  "analytic_vs_emp": [
+   0.9816596661063004,
+   0.9877662587797819,
+   0.9731454920196132
+  ],
+  "fail": {
+   "PCE-HDMR": [
+    {
+     "disagree_by_conf_quintile": [
+      0.30901498403340705,
+      0.09828009828009827,
+      0.026529108327192335,
+      0.005896805896805897,
+      0.0004912797838368951
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.7020089285714286
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.27511667894866126,
+      0.05380835380835381,
+      0.013755833947433063,
+      0.002457002457002457,
+      0.0007369196757553427
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.7954545454545454
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.2758535986244166,
+      0.06683046683046683,
+      0.01105379513633014,
+      0.002457002457002457,
+      0.0007369196757553427
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.7728836889194769
+    }
+   ],
+   "EBM (GA2M)": [
+    {
+     "disagree_by_conf_quintile": [
+      0.32940309506263815,
+      0.11031941031941032,
+      0.030950626381724394,
+      0.007862407862407862,
+      0.0009825595676737902
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.6869877049180327
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.2628346843527389,
+      0.04348894348894349,
+      0.008597396217145665,
+      0.0022113022113022115,
+      0.00024563989191844754
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.8281733746130031
+    },
+    {
+     "disagree_by_conf_quintile": [
+      0.29452223041021863,
+      0.08353808353808354,
+      0.015475313190862197,
+      0.0031941031941031942,
+      0.00024563989191844754
+     ],
+     "share_of_disagreements_in_lowest_quintile": 0.7419554455445545
+    }
+   ]
+  },
+  "pairs_pce": [
+   [
+    "diabetesMed",
+    "insulin:Steady",
+    0.02169274132657211
+   ],
+   [
+    "admission_type_id:Elective",
+    "admission_type_id:Emergency",
+    0.010192194706190278
+   ],
+   [
+    "number_inpatient",
+    "number_diagnoses",
+    0.010089821257240303
+   ],
+   [
+    "admission_type_id:Emergency",
+    "admission_source_id:Emergency",
+    0.008395290085350593
+   ],
+   [
+    "admission_type_id:Elective",
+    "admission_source_id:Emergency",
+    0.006406382682624281
+   ]
+  ],
+  "pairs_ebm": [
+   [
+    "number_inpatient",
+    "age:70+",
+    0.0036446155828118165
+   ],
+   [
+    "number_inpatient",
+    "number_diagnoses",
+    0.0033388461771754275
+   ],
+   [
+    "number_inpatient",
+    "discharge_disposition_id:Other",
+    0.0021149390755332478
+   ],
+   [
+    "number_diagnoses",
+    "age:70+",
+    0.0013709431707694148
+   ],
+   [
+    "number_inpatient",
+    "discharge_disposition_id:Discharged to Home",
+    0.0005755079174030718
+   ]
+  ],
+  "n_cand": [
+   494,
+   476,
+   494
+  ],
+  "n_comp": [
+   283,
+   280,
+   284
+  ],
+  "runtime": [
+   320.1,
+   155.4,
+   129.9
+  ]
+ }
+}

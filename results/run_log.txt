@@ -1,0 +1,46 @@
+{"dataset": "fico", "seed": 0, "teacher": {"max_depth": 3, "n_trees": 224, "acc": 0.7280114722753346, "auc": 0.7989652014652014}, "runtime_s": 183.7}
+   PCE-HDMR         agree=0.974 r2=0.988 auc=0.799
+   PCE (1st order)  agree=0.964 r2=0.976 auc=0.798
+   EBM (GA2M)       agree=0.980 r2=0.991 auc=0.799
+   EBM (GAM)        agree=0.972 r2=0.980 auc=0.798
+   Tree d=4         agree=0.921 r2=0.853 auc=0.770
+   Tree d=8         agree=0.950 r2=0.946 auc=0.786
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.913702e+00, tolerance: 1.141e+00
+  model = cd_fast.enet_coordinate_descent(
+{"dataset": "fico", "seed": 1, "teacher": {"max_depth": 6, "n_trees": 171, "acc": 0.7294455066921606, "auc": 0.8004734432234433}, "runtime_s": 50.7}
+   PCE-HDMR         agree=0.957 r2=0.959 auc=0.798
+   PCE (1st order)  agree=0.952 r2=0.941 auc=0.800
+   EBM (GA2M)       agree=0.961 r2=0.962 auc=0.802
+   EBM (GAM)        agree=0.960 r2=0.950 auc=0.801
+   Tree d=4         agree=0.889 r2=0.806 auc=0.764
+   Tree d=8         agree=0.915 r2=0.886 auc=0.784
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.136365e+00, tolerance: 1.098e+00
+  model = cd_fast.enet_coordinate_descent(
+{"dataset": "fico", "seed": 2, "teacher": {"max_depth": 3, "n_trees": 371, "acc": 0.7160611854684512, "auc": 0.7983864468864469}, "runtime_s": 67.7}
+   PCE-HDMR         agree=0.966 r2=0.976 auc=0.799
+   PCE (1st order)  agree=0.959 r2=0.963 auc=0.797
+   EBM (GA2M)       agree=0.972 r2=0.983 auc=0.798
+   EBM (GAM)        agree=0.966 r2=0.973 auc=0.797
+   Tree d=4         agree=0.913 r2=0.821 auc=0.763
+   Tree d=8         agree=0.930 r2=0.911 auc=0.783
+{"dataset": "readmission", "seed": 0, "teacher": {"max_depth": 6, "n_trees": 428, "acc": 0.6409865867439689, "auc": 0.6887732087215792}, "runtime_s": 320.1}
+   PCE-HDMR         agree=0.912 r2=0.887 auc=0.681
+   PCE (1st order)  agree=0.895 r2=0.844 auc=0.677
+   EBM (GA2M)       agree=0.904 r2=0.894 auc=0.681
+   EBM (GAM)        agree=0.897 r2=0.855 auc=0.677
+   Tree d=4         agree=0.845 r2=0.665 auc=0.650
+   Tree d=8         agree=0.862 r2=0.790 auc=0.663
+{"dataset": "readmission", "seed": 1, "teacher": {"max_depth": 4, "n_trees": 587, "acc": 0.6329779393701175, "auc": 0.6820626657002467}, "runtime_s": 155.4}
+   PCE-HDMR         agree=0.931 r2=0.931 auc=0.677
+   PCE (1st order)  agree=0.916 r2=0.884 auc=0.671
+   EBM (GA2M)       agree=0.937 r2=0.939 auc=0.675
+   EBM (GAM)        agree=0.925 r2=0.905 auc=0.671
+   Tree d=4         agree=0.867 r2=0.702 auc=0.646
+   Tree d=8         agree=0.885 r2=0.815 auc=0.659
+{"dataset": "readmission", "seed": 2, "teacher": {"max_depth": 4, "n_trees": 789, "acc": 0.6392669385348597, "auc": 0.6871251688019193}, "runtime_s": 129.9}
+   PCE-HDMR         agree=0.929 r2=0.934 auc=0.681
+   PCE (1st order)  agree=0.903 r2=0.871 auc=0.672
+   EBM (GA2M)       agree=0.921 r2=0.922 auc=0.677
+   EBM (GAM)        agree=0.909 r2=0.884 auc=0.674
+   Tree d=4         agree=0.853 r2=0.667 auc=0.644
+   Tree d=8         agree=0.867 r2=0.783 auc=0.662

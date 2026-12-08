@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,array}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+
+\title{\vspace{-1.2cm}Knowledge Distillation into Analytically Decomposable Students:\\
+\large Sparse PCE--HDMR versus GA$^2$M, with a Look at When Sobol' Explanations Can Be Trusted}
+\author{Harun Kaya \\ \small MSc candidate assignment --- T\"UB\.ITAK 1001 project (PI: Assoc.\ Prof.\ Dr.\ G\"ul\c{s}en Ta\c{s}k\i n)}
+\date{\small December 2026 \quad Code: \url{https://github.com/harunnkayaa/kd-pce-hdmr}}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\input{partA}
+
+\section*{Part B --- Implementation and Experiments}
+
+\subsection*{B.1 Datasets}
+\textbf{FICO HELOC} \citep{fico2018}: 10,459 credit applications, 23 numeric features, target
+``bad'' repayment (52\%). I chose it because it is the dataset of the FICO Explainable ML
+Challenge, has domain-meaningful features (so explanations can be sanity-checked), and its
+special codes ($-7,-8,-9$ = no record / not applicable) are a realistic difficulty for a
+polynomial student. \textbf{Diabetes 130-US hospitals} \citep{strack2014}: 101,763 encounters,
+target = readmission (46\%). After one-hot encoding and dropping constant columns it has
+\textbf{150 features}: 8 counts and 142 binary indicators. I chose it because it stresses dimension
+in exactly the way that hurts HDMR, with many dependent (mutually exclusive) one-hot columns.
+Both files were taken from the cleaned versions in \texttt{imodels-data} \citep{imodelsdata}, and
+the repository downloads them with a script. Neither dataset is on the excluded list.
+
+\subsection*{B.2 Method}
+\textbf{Protocol.} Stratified 60/20/20 train/validation/test split, repeated for 3 seeds. For
+Diabetes the training (= distillation) set is capped at 30,000 rows for runtime, giving
+20,353 validation and 20,353 test rows. \textbf{Teacher}: XGBoost \citep{chen2016}, depth
+$\in\{3,4,6\}$ chosen on validation log-loss, with early stopping. It is then frozen and saved.
+Both students are fitted by regression on the teacher's \emph{log-odds} $z_T(\mathbf{x})$ over
+the training inputs. I matched log-odds rather than hard labels because they keep the teacher's
+confidence, as in \citet{tan2018}.
+
+\textbf{Student 1 --- sparse PCE organised as a second-order HDMR}
+\citep{sudret2008,blatman2011,oladyshkin2012}. Each input is mapped to $[-1,1]$ through its
+empirical CDF. For each input I build polynomials that are orthonormal under its empirical
+marginal (arbitrary PCE, via QR of the Vandermonde matrix), with degree $\le 4$, and degree 1 for
+binary inputs. The candidate basis contains all univariate terms and all pairwise products
+$\psi^{(i)}_a\psi^{(j)}_b$ with $a+b\le3$. For $d>30$, pairs are restricted to the 20 inputs with
+the largest first-order variance in a preliminary additive fit (screening), giving 494 instead of
+$\approx$11{,}000 pairwise candidates. A LassoCV fit selects the support, and an OLS refit on that
+support gives the coefficients. Sobol' indices then follow analytically:
+$S_i=\sum_{\alpha\in\mathcal{A}_i}c_\alpha^2/D$ and
+$S_{T_i}=\sum_{\alpha:\,i\in\alpha}c_\alpha^2/D$, with $D=\sum_{\alpha\neq0}c_\alpha^2$. On the
+Ishigami function (independent inputs, known indices), the implementation recovers
+$S_T=(0.552,0.448,0.243)$ against the exact $(0.558,0.442,0.244)$; see \texttt{test\_ishigami.py}.
+
+\textbf{Student 2 --- GA$^2$M / Explainable Boosting Machine} distilled as in
+Distill-and-Compare \citep{lou2013,tan2018}, with 10 pairwise interactions and 8 outer bags. I chose
+these two students because they share \emph{the same HDMR form} (main effects plus pairwise
+components). They differ only in the basis (global orthogonal polynomials vs.\ boosted
+piecewise-constant bins) and in where the variance decomposition comes from (closed form vs.\
+estimated from data). Any difference in their explanations is therefore attributable to these two
+choices and not to model class. A CART tree on the log-odds (TREPAN-style, \citealp{craven1995}) is
+added as a reference point only.
+
+\textbf{Post-hoc explainer.} Interventional TreeSHAP \citep{lundberg2020} on the teacher's
+log-odds, for 1,000 test points with 100 background rows.
+
+\textbf{Metrics.} \emph{Fidelity}: label agreement with the teacher, agreement on the ``hard''
+region where the teacher's $p\in[0.35,0.65]$, and $R^2$ between student and teacher log-odds.
+\emph{Interpretability proxy}: the number of parameters a reader has to inspect (non-zero PCE
+coefficients, EBM bin values, tree leaves). \emph{Explanation agreement}: (i) global feature
+rankings compared with Spearman's $\rho$ and top-$k$ overlap. The rankings are PCE total index
+$S_T$; for EBM, the variance share of all components containing the feature; for SHAP,
+mean$|\phi|$. (ii) Local attributions per test point, compared by cosine similarity and top-3
+overlap. For each student the local attribution of feature $i$ is its main effect plus half of
+each pairwise component containing $i$. By \citet{hiabu2023} this equals the student's own
+interventional SHAP value, so all three local explanations are on the same scale.
+
+\subsection*{B.3 Results}
+\begin{table}[t]
+\centering\small
+\caption{Fidelity on the test set (mean{\scriptsize$\pm$sd} over 3 seeds). ``Agr.\ (hard)'':
+agreement where the teacher's probability is in $[0.35,0.65]$ (FICO: 30\% of test points; Diabetes:
+61\%).}
+\label{tab:fid}
+{\footnotesize\setlength{\tabcolsep}{4pt}\input{../figures/table_fidelity.tex}}
+\end{table}
+
+\textbf{(a) Fidelity.} Table~\ref{tab:fid}. On FICO both students reproduce the teacher almost
+exactly: 96.5--97.1\% label agreement and $R^2\approx0.97$ on the log-odds. Their AUC against the
+true labels equals the teacher's (0.799), so distillation costs no predictive accuracy here. On
+Diabetes the gap widens: agreement is 92\% and $R^2\approx0.92$, with a small AUC loss (0.680 vs.\
+0.686). The teacher is deeper on Diabetes (depth 4--6) and its signal is weak (AUC 0.69), so a
+larger share of its function lies in interactions and near the decision boundary. Adding pairwise
+components helps both students, and helps more on Diabetes ($+$0.04--0.05 $R^2$) than on FICO ($+$0.01).
+This is consistent with the FICO teacher being nearly additive. Over the three seeds PCE-HDMR and
+GA$^2$M are statistically indistinguishable in fidelity (differences $<1$ sd). A depth-8 tree with
+120--160 leaves stays clearly worse ($R^2$ 0.91 / 0.80).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/tradeoff.pdf}
+\vspace{-6pt}
+\caption{Interpretability/fidelity trade-off (seed 0). PCE: OLS refits along the lasso path. EBM:
+0, 3, 10, 30 pairwise interactions. Tree: depth 2--12. x-axis: number of values a reader must
+inspect.}
+\label{fig:trade}
+\end{figure}
+
+\textbf{(b) Trade-off.} Figure~\ref{fig:trade}. Counted in parameters a reader must inspect, the
+PCE student is the most compact by a wide margin. On FICO, 35 coefficients already give
+$R^2=0.975$ and 96.5\% agreement. An additive EBM needs about 1,800 bin values for $R^2=0.98$, and
+10 interactions push it to $\approx$29,000 values for $R^2=0.99$. At equal size the tree is always
+below the PCE curve. On Diabetes the PCE curve flattens at $R^2\approx0.89$ around 250
+coefficients, while EBM with 30 pairs reaches 0.91. The PCE can only add interactions among the
+20 screened inputs, so it hits a ceiling that the EBM, which searches all pairs, does not. The
+CV-optimal PCE is larger than it needs to be (198--284 HDMR components, most with negligible
+coefficients). The elbow of the lasso path ($\approx$35--60 coefficients) is the better operating
+point for interpretation. It costs about 1\% agreement on FICO and 3\% on Diabetes. Parameter count is only a proxy: one
+smooth polynomial shape is easier to read than one with the same number of bins, but a
+256-bin EBM shape is often read as a single curve too, so the comparison favours PCE somewhat.
+
+\begin{table}[t]
+\centering\small
+\caption{Agreement of explanations (mean{\scriptsize$\pm$sd} over 3 seeds). Global: feature
+rankings (PCE $S_T$, EBM variance share, SHAP mean$|\phi|$). Local: per-instance attributions on
+1,000 test points.}
+\label{tab:agree}
+{\footnotesize\input{../figures/table_agreement.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{../figures/importance.pdf}
+\vspace{-6pt}
+\caption{Normalised global importance for the 10 features ranked highest by TreeSHAP (seed 0).}
+\label{fig:imp}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/effects_fico.pdf}
+\vspace{-6pt}
+\caption{FICO: main effects of the two students vs.\ TreeSHAP values of the teacher for the three
+most important features (seed 0). Values $<0$ on the x-axis are special codes.}
+\label{fig:eff}
+\end{figure}
+
+\textbf{(c) Do the explanations agree?} Table~\ref{tab:agree}, Figures~\ref{fig:imp}--\ref{fig:eff}.
+On FICO the three explanations broadly agree. The top-5 features of PCE and SHAP coincide in every
+seed, rankings correlate at $\rho\approx0.9$, and local attributions have cosine similarity
+0.94--0.96. Figure~\ref{fig:eff} shows why: for regular values, the PCE main effects lie on top of
+the teacher's SHAP dependence clouds, and the EBM shapes follow the same trend with step-like
+noise. Agreement is clearly lower on Diabetes. PCE vs.\ SHAP drops to $\rho=0.74$, while EBM vs.\
+SHAP stays at 0.88, and the top-5 sets overlap only 67--73\%. All three methods agree that
+\texttt{number\_inpatient} dominates, but they disagree on the order of the following count
+features and on the binary indicators. Two disagreements are systematic rather than random. Both
+are caused by dependent inputs and are analysed below.
+
+\subsection*{B.4 Where the students fail, and why}
+\begin{enumerate}[leftmargin=1.3em]
+\item \textbf{Near the decision boundary.} 97\% (FICO) and 76\% (Diabetes) of all label
+disagreements fall in the 20\% of test points where the teacher is least confident. There the
+disagreement rate is 14--17\% (FICO) and 29\% (Diabetes). It drops to $\le$2\% (FICO) and 4--11\% (Diabetes) in the
+next quintile, and below 1\% in the two most confident quintiles. The
+students fit the log-odds well on average, but a small residual flips the label whenever
+$|z_T|$ is small. The hard region covers 61\% of the Diabetes test set, which explains most of its
+lower agreement.
+
+\item \textbf{Analytic Sobol' indices do not describe the student on real data.} Under the
+empirical (dependent) input distribution, the analytic variance $\sum c_\alpha^2$ covers only
+\textbf{55\%} of the student's actual output variance on FICO and \textbf{71\%} on Diabetes. Across
+seeds, 40--46\% (FICO) and 25--32\% (Diabetes) of the variance comes from covariances between HDMR
+components (the correlative part of \citealp{li2010}). The tensor basis is orthonormal only under
+the product of the marginals, so the indices describe the student on inputs that rarely occur
+together. Rankings are less affected than magnitudes (analytic vs.\ empirical-variance ranking
+$\rho=0.98$), which is why the top features still agree.
+
+\item \textbf{Special codes and one-hot groups create non-identifiable components.} The $-9$
+(``no record'') rows have \emph{all} 23 features at the special code at once. Both students
+predict these rows almost perfectly (mean $|z_S-z_T|<0.006$), but the PCE splits the prediction
+across components in an arbitrary way. Its main effect of
+\texttt{MSinceMostRecentInqexcl7days} falls to about $-1.6$ at the $-9$ code while SHAP gives $\approx-0.8$
+(Figure~\ref{fig:eff}, middle). This inflates that feature's $S_T$ to 0.30 versus 0.17 for SHAP
+(Figure~\ref{fig:imp}). On Diabetes the strongest PCE ``interactions'' are between columns that
+cannot vary independently: two levels of the same one-hot variable (\emph{admission type:
+Elective $\times$ Emergency}) and \emph{diabetesMed $\times$ insulin:Steady}, where the second
+implies the first. These components correct for the dependence; they are not real interactions.
+The EBM, whose pairs are selected by fitting residuals on data, picks interpretable pairs
+instead (\emph{number\_inpatient $\times$ age 70+}). This is the mechanism behind open problem~(2)
+in Part~A. Equal output fidelity does not pin down the decomposition, and a polynomial basis with
+global support spreads the ambiguity further than local bins do.
+
+\item \textbf{Screening in high dimension.} Restricting pairs to 20 screened inputs keeps the PCE
+tractable but caps its fidelity (B.3b). Screening also uses first-order variance, which itself
+is distorted by item 2.
+\end{enumerate}
+
+\textbf{Take-away.} A sparse PCE-HDMR student is as faithful as a GA$^2$M student on these data,
+and far more compact. Its analytic Sobol' indices, however, are reliable as a \emph{ranking} and
+not as a variance decomposition whenever inputs are dependent. A cheap safeguard is to report
+$\sum c_\alpha^2/\widehat{\mathrm{Var}}(f_S)$ and the covariance share next to the indices.
+Natural next steps are dependence-aware bases or indices \citep{hooker2007,mara2021}, grouping
+one-hot levels into a single HDMR variable, and explicit treatment of special codes.
+
+\paragraph{Use of AI tools.} I used Claude (Anthropic) extensively in this work: for the literature
+search and checking DOIs against Crossref, for implementing and running the experiment code, and for
+drafting the text of this report. I reviewed the code, the results and the text, and I take
+responsibility for the content.
+
+\bibliographystyle{plainnat}
+{\small \bibliography{refs}}
+\end{document}

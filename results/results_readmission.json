@@ -1,0 +1,799 @@
+[
+ {
+  "dataset": "readmission",
+  "seed": 0,
+  "n_features": 150,
+  "n_train": 30000,
+  "n_val": 20353,
+  "n_test": 20353,
+  "teacher": {
+   "max_depth": 6,
+   "n_trees": 428,
+   "acc": 0.6409865867439689,
+   "auc": 0.6887732087215792
+  },
+  "students": {
+   "PCE-HDMR": {
+    "agreement": 0.9119540116936078,
+    "r2_logit": 0.8867045175565564,
+    "agreement_hard": 0.8566442081337771,
+    "frac_hard": 0.6052670368004717,
+    "acc": 0.6355819780867685,
+    "auc": 0.6812766770571974,
+    "n_coef": 412,
+    "n_components": 283,
+    "n_candidates": 494
+   },
+   "PCE (1st order)": {
+    "agreement": 0.8954453888861593,
+    "r2_logit": 0.8437424256612761,
+    "agreement_hard": 0.8315610033281923,
+    "frac_hard": 0.6052670368004717,
+    "acc": 0.6348941188031249,
+    "auc": 0.6772903888115082,
+    "n_coef": 138,
+    "n_components": 115,
+    "n_candidates": 171
+   },
+   "EBM (GA2M)": {
+    "agreement": 0.9040927627376799,
+    "r2_logit": 0.8937075184606665,
+    "agreement_hard": 0.8443867197012744,
+    "frac_hard": 0.6052670368004717,
+    "acc": 0.6345010563553285,
+    "auc": 0.6809209149527459,
+    "n_components": 160,
+    "n_params": 1570
+   },
+   "EBM (GAM)": {
+    "agreement": 0.8972633027072177,
+    "r2_logit": 0.8551385742421656,
+    "agreement_hard": 0.8343209676110074,
+    "frac_hard": 0.6052670368004717,
+    "acc": 0.6327814081462192,
+    "auc": 0.6771836932128658,
+    "n_components": 150,
+    "n_params": 834
+   },
+   "Tree d=4": {
+    "agreement": 0.8447403331204245,
+    "r2_logit": 0.6654406178643081,
+    "agreement_hard": 0.7612630895364884,
+    "frac_hard": 0.6052670368004717,
+    "acc": 0.6214317299660984,
+    "auc": 0.650088791878994,
+    "n_leaves": 16
+   },
+   "Tree d=8": {
+    "agreement": 0.8617402839876185,
+    "r2_logit": 0.7903054564099004,
+    "agreement_hard": 0.7820439970776849,
+    "frac_hard": 0.6052670368004717,
+    "acc": 0.625067557608215,
+    "auc": 0.6628644531031554,
+    "n_leaves": 151
+   }
+  },
+  "explanations": {
+   "global_": {
+    "pce_vs_ebm": {
+     "spearman": 0.8281474030000975,
+     "kendall": 0.6650760276558225,
+     "top5": 0.8,
+     "top10": 0.9
+    },
+    "pce_vs_shap": {
+     "spearman": 0.6866731689659662,
+     "kendall": 0.5241024427927795,
+     "top5": 1.0,
+     "top10": 0.9
+    },
+    "ebm_vs_shap": {
+     "spearman": 0.8564169309968306,
+     "kendall": 0.6847519654292153,
+     "top5": 0.8,
+     "top10": 0.8
+    },
+    "pce_analytic_vs_empirical": {
+     "spearman": 0.9816596661063004,
+     "kendall": 0.9343566207858715,
+     "top5": 0.8,
+     "top10": 0.9
+    }
+   },
+   "local": {
+    "pce_vs_ebm": {
+     "cosine": 0.9241074723777796,
+     "topk": 0.741
+    },
+    "pce_vs_shap": {
+     "cosine": 0.9223815641192024,
+     "topk": 0.7539999999999999
+    },
+    "ebm_vs_shap": {
+     "cosine": 0.9213960706799812,
+     "topk": 0.7286666666666666
+    }
+   },
+   "pce_dependence": {
+    "var_analytic": 0.3849032809067036,
+    "var_empirical": 0.5242679338532581,
+    "ratio": 0.7341728457007587,
+    "cov_share": 0.2541757521504028
+   },
+   "pce_sum_S1": 0.8575141061819368,
+   "top_pairs_pce": [
+    [
+     "diabetesMed",
+     "insulin:Steady",
+     0.02169274132657211
+    ],
+    [
+     "admission_type_id:Elective",
+     "admission_type_id:Emergency",
+     0.010192194706190278
+    ],
+    [
+     "number_inpatient",
+     "number_diagnoses",
+     0.010089821257240303
+    ],
+    [
+     "admission_type_id:Emergency",
+     "admission_source_id:Emergency",
+     0.008395290085350593
+    ],
+    [
+     "admission_type_id:Elective",
+     "admission_source_id:Emergency",
+     0.006406382682624281
+    ]
+   ],
+   "top_pairs_ebm": [
+    [
+     "number_inpatient",
+     "age:70+",
+     0.0036446155828118165
+    ],
+    [
+     "number_inpatient",
+     "number_diagnoses",
+     0.0033388461771754275
+    ],
+    [
+     "number_inpatient",
+     "discharge_disposition_id:Other",
+     0.0021149390755332478
+    ],
+    [
+     "number_diagnoses",
+     "age:70+",
+     0.0013709431707694148
+    ],
+    [
+     "number_inpatient",
+     "discharge_disposition_id:Discharged to Home",
+     0.0005755079174030718
+    ]
+   ]
+  },
+  "failure": {
+   "PCE-HDMR": {
+    "disagree_by_conf_quintile": [
+     0.30901498403340705,
+     0.09828009828009827,
+     0.026529108327192335,
+     0.005896805896805897,
+     0.0004912797838368951
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.7020089285714286
+   },
+   "EBM (GA2M)": {
+    "disagree_by_conf_quintile": [
+     0.32940309506263815,
+     0.11031941031941032,
+     0.030950626381724394,
+     0.007862407862407862,
+     0.0009825595676737902
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.6869877049180327
+   }
+  },
+  "tradeoff": {
+   "PCE-HDMR": [
+    {
+     "n_coef": 1,
+     "agreement": 0.8260698668500958,
+     "r2_logit": 0.46589938651333196,
+     "agreement_hard": 0.7435668479584382,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 2,
+     "agreement": 0.8321132019849654,
+     "r2_logit": 0.531267698192431,
+     "agreement_hard": 0.7482750223232405,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 4,
+     "agreement": 0.8461651844936864,
+     "r2_logit": 0.6182562319991488,
+     "agreement_hard": 0.7628865979381443,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 6,
+     "agreement": 0.840220114970766,
+     "r2_logit": 0.6640475597466932,
+     "agreement_hard": 0.7531455475282085,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 10,
+     "agreement": 0.8499484105537267,
+     "r2_logit": 0.7186907909626336,
+     "agreement_hard": 0.7651595097004626,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 16,
+     "agreement": 0.8576131282857564,
+     "r2_logit": 0.7548833796698688,
+     "agreement_hard": 0.7746570338501502,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 26,
+     "agreement": 0.8680784159583353,
+     "r2_logit": 0.7999377166933807,
+     "agreement_hard": 0.7901615390859648,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 39,
+     "agreement": 0.877708445929347,
+     "r2_logit": 0.817402453743074,
+     "agreement_hard": 0.8040425359201234,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 64,
+     "agreement": 0.8904338426767553,
+     "r2_logit": 0.8455265699561533,
+     "agreement_hard": 0.8229564087994156,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 101,
+     "agreement": 0.8991303493342505,
+     "r2_logit": 0.8638679222866256,
+     "agreement_hard": 0.8361880022729118,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 162,
+     "agreement": 0.9082199184395421,
+     "r2_logit": 0.879497294077294,
+     "agreement_hard": 0.85063722704765,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 264,
+     "agreement": 0.9105782931263204,
+     "r2_logit": 0.8858443211142205,
+     "agreement_hard": 0.8546148226317071,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "n_coef": 415,
+     "agreement": 0.9119048788876333,
+     "r2_logit": 0.8867112144846332,
+     "agreement_hard": 0.8565630327136943,
+     "frac_hard": 0.6052670368004717
+    }
+   ],
+   "EBM": [
+    {
+     "interactions": 0,
+     "n_components": 150,
+     "n_params": 834,
+     "agreement": 0.8972633027072177,
+     "r2_logit": 0.8551385742421656,
+     "agreement_hard": 0.8343209676110074,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "interactions": 3,
+     "n_components": 153,
+     "n_params": 1002,
+     "agreement": 0.8985898884685304,
+     "r2_logit": 0.8815292968684745,
+     "agreement_hard": 0.8358633005925805,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "interactions": 10,
+     "n_components": 160,
+     "n_params": 1570,
+     "agreement": 0.9040927627376799,
+     "r2_logit": 0.8937075184606665,
+     "agreement_hard": 0.8443867197012744,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "interactions": 30,
+     "n_components": 180,
+     "n_params": 4202,
+     "agreement": 0.9154915737237753,
+     "r2_logit": 0.9104038772327112,
+     "agreement_hard": 0.8622453121194902,
+     "frac_hard": 0.6052670368004717
+    }
+   ],
+   "Tree": [
+    {
+     "depth": 2,
+     "n_leaves": 4,
+     "agreement": 0.8260698668500958,
+     "r2_logit": 0.531761999068979,
+     "agreement_hard": 0.7435668479584382,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "depth": 3,
+     "n_leaves": 8,
+     "agreement": 0.8445438018965263,
+     "r2_logit": 0.6127674792138484,
+     "agreement_hard": 0.7609383878561572,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "depth": 4,
+     "n_leaves": 16,
+     "agreement": 0.8447403331204245,
+     "r2_logit": 0.6654406178643081,
+     "agreement_hard": 0.7612630895364884,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "depth": 6,
+     "n_leaves": 57,
+     "agreement": 0.8497518793298285,
+     "r2_logit": 0.7452671959422876,
+     "agreement_hard": 0.7684877019238574,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "depth": 8,
+     "n_leaves": 151,
+     "agreement": 0.8617402839876185,
+     "r2_logit": 0.7903054564099004,
+     "agreement_hard": 0.7820439970776849,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "depth": 10,
+     "n_leaves": 304,
+     "agreement": 0.8698471969734192,
+     "r2_logit": 0.8148873819132894,
+     "agreement_hard": 0.7926779771085315,
+     "frac_hard": 0.6052670368004717
+    },
+    {
+     "depth": 12,
+     "n_leaves": 507,
+     "agreement": 0.8738269542573577,
+     "r2_logit": 0.827402607420746,
+     "agreement_hard": 0.7990908352950726,
+     "frac_hard": 0.6052670368004717
+    }
+   ]
+  },
+  "runtime_s": 320.1
+ },
+ {
+  "dataset": "readmission",
+  "seed": 1,
+  "n_features": 150,
+  "n_train": 30000,
+  "n_val": 20353,
+  "n_test": 20353,
+  "teacher": {
+   "max_depth": 4,
+   "n_trees": 587,
+   "acc": 0.6329779393701175,
+   "auc": 0.6820626657002467
+  },
+  "students": {
+   "PCE-HDMR": {
+    "agreement": 0.9308210091878347,
+    "r2_logit": 0.9305620293513633,
+    "agreement_hard": 0.8877181693879193,
+    "frac_hard": 0.6108681766815702,
+    "acc": 0.63160222080283,
+    "auc": 0.6772593089335208,
+    "n_coef": 390,
+    "n_components": 280,
+    "n_candidates": 476
+   },
+   "PCE (1st order)": {
+    "agreement": 0.91554070652975,
+    "r2_logit": 0.8844252861637929,
+    "agreement_hard": 0.8643127161586102,
+    "frac_hard": 0.6108681766815702,
+    "acc": 0.6271311354591461,
+    "auc": 0.6706769910543193,
+    "n_coef": 143,
+    "n_components": 119,
+    "n_candidates": 172
+   },
+   "EBM (GA2M)": {
+    "agreement": 0.9365204146808824,
+    "r2_logit": 0.9388370443947869,
+    "agreement_hard": 0.8968068849030805,
+    "frac_hard": 0.6108681766815702,
+    "acc": 0.6296369085638481,
+    "auc": 0.6746884618707316,
+    "n_components": 160,
+    "n_params": 1930
+   },
+   "EBM (GAM)": {
+    "agreement": 0.924679408441016,
+    "r2_logit": 0.9054387100952481,
+    "agreement_hard": 0.8783077294297434,
+    "frac_hard": 0.6108681766815702,
+    "acc": 0.6271311354591461,
+    "auc": 0.6706693838194133,
+    "n_components": 150,
+    "n_params": 834
+   },
+   "Tree d=4": {
+    "agreement": 0.8668500958089717,
+    "r2_logit": 0.7024601262405998,
+    "agreement_hard": 0.7973136009008285,
+    "frac_hard": 0.6108681766815702,
+    "acc": 0.6153883948312288,
+    "auc": 0.6461354294559052,
+    "n_leaves": 16
+   },
+   "Tree d=8": {
+    "agreement": 0.8853240308554021,
+    "r2_logit": 0.815316317105835,
+    "agreement_hard": 0.8198343119118475,
+    "frac_hard": 0.6108681766815702,
+    "acc": 0.6234461750110549,
+    "auc": 0.6591042833570838,
+    "n_leaves": 152
+   }
+  },
+  "explanations": {
+   "global_": {
+    "pce_vs_ebm": {
+     "spearman": 0.7851757998698781,
+     "kendall": 0.632486655286727,
+     "top5": 0.6,
+     "top10": 0.9
+    },
+    "pce_vs_shap": {
+     "spearman": 0.7610535040009372,
+     "kendall": 0.6063477857913766,
+     "top5": 0.6,
+     "top10": 0.8
+    },
+    "ebm_vs_shap": {
+     "spearman": 0.9057944415077275,
+     "kendall": 0.7424937199746373,
+     "top5": 0.8,
+     "top10": 0.8
+    },
+    "pce_analytic_vs_empirical": {
+     "spearman": 0.9877662587797819,
+     "kendall": 0.939645125172895,
+     "top5": 1.0,
+     "top10": 1.0
+    }
+   },
+   "local": {
+    "pce_vs_ebm": {
+     "cosine": 0.9412630435914803,
+     "topk": 0.7516666666666666
+    },
+    "pce_vs_shap": {
+     "cosine": 0.9366114488669207,
+     "topk": 0.7816666666666666
+    },
+    "ebm_vs_shap": {
+     "cosine": 0.9417224820468284,
+     "topk": 0.754
+    }
+   },
+   "pce_dependence": {
+    "var_analytic": 0.35149323110050107,
+    "var_empirical": 0.511630361473347,
+    "ratio": 0.6870062012901318,
+    "cov_share": 0.32152814760877835
+   },
+   "pce_sum_S1": 0.8920622873392101,
+   "top_pairs_pce": [
+    [
+     "diabetesMed",
+     "metformin:No",
+     0.019385215956873376
+    ],
+    [
+     "number_inpatient",
+     "discharge_disposition_id:Discharged to Home",
+     0.008390195383075469
+    ],
+    [
+     "number_inpatient",
+     "age:70+",
+     0.0065301745863796095
+    ],
+    [
+     "admission_type_id:Elective",
+     "admission_type_id:Emergency",
+     0.005980285759185553
+    ],
+    [
+     "admission_type_id:Emergency",
+     "admission_source_id:Emergency",
+     0.00566066548961074
+    ]
+   ],
+   "top_pairs_ebm": [
+    [
+     "num_lab_procedures",
+     "max_glu_serum:None",
+     0.002006928576599158
+    ],
+    [
+     "num_lab_procedures",
+     "medical_specialty:Emergency/Trauma",
+     0.001782564097089773
+    ],
+    [
+     "number_diagnoses",
+     "age:70+",
+     0.0015633921661273558
+    ],
+    [
+     "number_inpatient",
+     "age:70+",
+     0.0015280470888576784
+    ],
+    [
+     "number_inpatient",
+     "number_diagnoses",
+     0.0015205273343944859
+    ]
+   ]
+  },
+  "failure": {
+   "PCE-HDMR": {
+    "disagree_by_conf_quintile": [
+     0.27511667894866126,
+     0.05380835380835381,
+     0.013755833947433063,
+     0.002457002457002457,
+     0.0007369196757553427
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.7954545454545454
+   },
+   "EBM (GA2M)": {
+    "disagree_by_conf_quintile": [
+     0.2628346843527389,
+     0.04348894348894349,
+     0.008597396217145665,
+     0.0022113022113022115,
+     0.00024563989191844754
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.8281733746130031
+   }
+  },
+  "runtime_s": 155.4
+ },
+ {
+  "dataset": "readmission",
+  "seed": 2,
+  "n_features": 150,
+  "n_train": 30000,
+  "n_val": 20353,
+  "n_test": 20353,
+  "teacher": {
+   "max_depth": 4,
+   "n_trees": 789,
+   "acc": 0.6392669385348597,
+   "auc": 0.6871251688019193
+  },
+  "students": {
+   "PCE-HDMR": {
+    "agreement": 0.92861003291898,
+    "r2_logit": 0.934107137839601,
+    "agreement_hard": 0.8839774557165861,
+    "frac_hard": 0.6102294502039012,
+    "acc": 0.634107993907532,
+    "auc": 0.6813226022160739,
+    "n_coef": 406,
+    "n_components": 284,
+    "n_candidates": 494
+   },
+   "PCE (1st order)": {
+    "agreement": 0.9033557706480617,
+    "r2_logit": 0.8710848018418884,
+    "agreement_hard": 0.8446054750402576,
+    "frac_hard": 0.6102294502039012,
+    "acc": 0.6307669631012627,
+    "auc": 0.6724872603589845,
+    "n_coef": 145,
+    "n_components": 122,
+    "n_candidates": 171
+   },
+   "EBM (GA2M)": {
+    "agreement": 0.9206013855451285,
+    "r2_logit": 0.9221583650179236,
+    "agreement_hard": 0.8709339774557165,
+    "frac_hard": 0.6102294502039012,
+    "acc": 0.6342553923254557,
+    "auc": 0.6771164716824518,
+    "n_components": 160,
+    "n_params": 1530
+   },
+   "EBM (GAM)": {
+    "agreement": 0.9090551761411094,
+    "r2_logit": 0.8841177392730644,
+    "agreement_hard": 0.8531400966183574,
+    "frac_hard": 0.6102294502039012,
+    "acc": 0.6327322753402447,
+    "auc": 0.6737712022769397,
+    "n_components": 150,
+    "n_params": 834
+   },
+   "Tree d=4": {
+    "agreement": 0.8525033164644032,
+    "r2_logit": 0.6672547625485833,
+    "agreement_hard": 0.7755233494363929,
+    "frac_hard": 0.6102294502039012,
+    "acc": 0.6211860659362256,
+    "auc": 0.6436088947793306,
+    "n_leaves": 16
+   },
+   "Tree d=8": {
+    "agreement": 0.8674888222866408,
+    "r2_logit": 0.7834053692884189,
+    "agreement_hard": 0.7920289855072464,
+    "frac_hard": 0.6102294502039012,
+    "acc": 0.6218247924138948,
+    "auc": 0.6617844734917108,
+    "n_leaves": 178
+   }
+  },
+  "explanations": {
+   "global_": {
+    "pce_vs_ebm": {
+     "spearman": 0.8138831660596467,
+     "kendall": 0.6630313317634485,
+     "top5": 0.8,
+     "top10": 0.8
+    },
+    "pce_vs_shap": {
+     "spearman": 0.767921822883849,
+     "kendall": 0.6079181722838063,
+     "top5": 0.6,
+     "top10": 0.7
+    },
+    "ebm_vs_shap": {
+     "spearman": 0.8857873258013882,
+     "kendall": 0.7243142079906185,
+     "top5": 0.4,
+     "top10": 0.7
+    },
+    "pce_analytic_vs_empirical": {
+     "spearman": 0.9731454920196132,
+     "kendall": 0.9216838557692044,
+     "top5": 1.0,
+     "top10": 1.0
+    }
+   },
+   "local": {
+    "pce_vs_ebm": {
+     "cosine": 0.9122833828829939,
+     "topk": 0.6963333333333332
+    },
+    "pce_vs_shap": {
+     "cosine": 0.9436075523835079,
+     "topk": 0.7993333333333332
+    },
+    "ebm_vs_shap": {
+     "cosine": 0.9081559331233388,
+     "topk": 0.704
+    }
+   },
+   "pce_dependence": {
+    "var_analytic": 0.37336500516700605,
+    "var_empirical": 0.5185143233520386,
+    "ratio": 0.7200669072231486,
+    "cov_share": 0.29161674664480075
+   },
+   "pce_sum_S1": 0.8653846169555311,
+   "top_pairs_pce": [
+    [
+     "admission_type_id:Emergency",
+     "medical_specialty:InternalMedicine",
+     0.013101853457270446
+    ],
+    [
+     "admission_type_id:Elective",
+     "admission_type_id:Emergency",
+     0.010551645704459819
+    ],
+    [
+     "number_inpatient",
+     "number_diagnoses",
+     0.010164985030934128
+    ],
+    [
+     "admission_source_id:Emergency",
+     "admission_source_id:Referral",
+     0.007965095196696002
+    ],
+    [
+     "number_diagnoses",
+     "admission_type_id:Emergency",
+     0.007626586749902597
+    ]
+   ],
+   "top_pairs_ebm": [
+    [
+     "number_inpatient",
+     "number_diagnoses",
+     0.003161267441059396
+    ],
+    [
+     "number_diagnoses",
+     "age:70+",
+     0.002416688180850621
+    ],
+    [
+     "number_inpatient",
+     "discharge_disposition_id:Other",
+     0.0022931312183681538
+    ],
+    [
+     "admission_type_id:Emergency",
+     "medical_specialty:InternalMedicine",
+     0.0022721382304518247
+    ],
+    [
+     "number_diagnoses",
+     "max_glu_serum:None",
+     0.002092900010391239
+    ]
+   ]
+  },
+  "failure": {
+   "PCE-HDMR": {
+    "disagree_by_conf_quintile": [
+     0.2758535986244166,
+     0.06683046683046683,
+     0.01105379513633014,
+     0.002457002457002457,
+     0.0007369196757553427
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.7728836889194769
+   },
+   "EBM (GA2M)": {
+    "disagree_by_conf_quintile": [
+     0.29452223041021863,
+     0.08353808353808354,
+     0.015475313190862197,
+     0.0031941031941031942,
+     0.00024563989191844754
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.7419554455445545
+   }
+  },
+  "runtime_s": 129.9
+ }
+]

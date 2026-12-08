@@ -1,0 +1,829 @@
+[
+ {
+  "dataset": "fico",
+  "seed": 0,
+  "n_features": 23,
+  "n_train": 6275,
+  "n_val": 2092,
+  "n_test": 2092,
+  "teacher": {
+   "max_depth": 3,
+   "n_trees": 224,
+   "acc": 0.7280114722753346,
+   "auc": 0.7989652014652014
+  },
+  "students": {
+   "PCE-HDMR": {
+    "agreement": 0.9737093690248566,
+    "r2_logit": 0.9876889032321764,
+    "agreement_hard": 0.9056603773584906,
+    "frac_hard": 0.2786806883365201,
+    "acc": 0.734225621414914,
+    "auc": 0.7993818681318681,
+    "n_coef": 352,
+    "n_components": 198,
+    "n_candidates": 851
+   },
+   "PCE (1st order)": {
+    "agreement": 0.9641491395793499,
+    "r2_logit": 0.9762987305540196,
+    "agreement_hard": 0.8713550600343053,
+    "frac_hard": 0.2786806883365201,
+    "acc": 0.7284894837476099,
+    "auc": 0.798290293040293,
+    "n_coef": 74,
+    "n_components": 23,
+    "n_candidates": 92
+   },
+   "EBM (GA2M)": {
+    "agreement": 0.9804015296367112,
+    "r2_logit": 0.9905228199670955,
+    "agreement_hard": 0.9296740994854202,
+    "frac_hard": 0.2786806883365201,
+    "acc": 0.7265774378585086,
+    "auc": 0.7987197802197802,
+    "n_components": 33,
+    "n_params": 28936
+   },
+   "EBM (GAM)": {
+    "agreement": 0.9722753346080306,
+    "r2_logit": 0.980254606715202,
+    "agreement_hard": 0.9005145797598628,
+    "frac_hard": 0.2786806883365201,
+    "acc": 0.7241873804971319,
+    "auc": 0.7983708791208792,
+    "n_components": 23,
+    "n_params": 1817
+   },
+   "Tree d=4": {
+    "agreement": 0.9211281070745698,
+    "r2_logit": 0.8534708070092473,
+    "agreement_hard": 0.7684391080617495,
+    "frac_hard": 0.2786806883365201,
+    "acc": 0.722753346080306,
+    "auc": 0.7700302197802198,
+    "n_leaves": 16
+   },
+   "Tree d=8": {
+    "agreement": 0.9498087954110899,
+    "r2_logit": 0.9458346104144844,
+    "agreement_hard": 0.8284734133790738,
+    "frac_hard": 0.2786806883365201,
+    "acc": 0.7237093690248566,
+    "auc": 0.785885989010989,
+    "n_leaves": 117
+   }
+  },
+  "explanations": {
+   "global_": {
+    "pce_vs_ebm": {
+     "spearman": 0.9328063241106721,
+     "kendall": 0.8023715415019763,
+     "top5": 0.8,
+     "top10": 0.9
+    },
+    "pce_vs_shap": {
+     "spearman": 0.8992094861660079,
+     "kendall": 0.7391304347826086,
+     "top5": 1.0,
+     "top10": 0.8
+    },
+    "ebm_vs_shap": {
+     "spearman": 0.8478260869565217,
+     "kendall": 0.6837944664031621,
+     "top5": 0.8,
+     "top10": 0.7
+    },
+    "pce_analytic_vs_empirical": {
+     "spearman": 0.9871541501976285,
+     "kendall": 0.9367588932806324,
+     "top5": 1.0,
+     "top10": 1.0
+    }
+   },
+   "local": {
+    "pce_vs_ebm": {
+     "cosine": 0.9568848021482844,
+     "topk": 0.8659999999999999
+    },
+    "pce_vs_shap": {
+     "cosine": 0.9669056843021167,
+     "topk": 0.8486666666666666
+    },
+    "ebm_vs_shap": {
+     "cosine": 0.9711610225849862,
+     "topk": 0.8316666666666666
+    }
+   },
+   "pce_dependence": {
+    "var_analytic": 0.868873733470111,
+    "var_empirical": 1.6804580435397332,
+    "ratio": 0.5170457761860611,
+    "cov_share": 0.46225543727123763
+   },
+   "pce_sum_S1": 0.9479098436188326,
+   "top_pairs_pce": [
+    [
+     "ExternalRiskEstimate",
+     "PercentTradesWBalance",
+     0.0035312652934821726
+    ],
+    [
+     "AverageMInFile",
+     "PercentTradesNeverDelq",
+     0.0034821845990216293
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "NetFractionRevolvingBurden",
+     0.003430304507972748
+    ],
+    [
+     "ExternalRiskEstimate",
+     "AverageMInFile",
+     0.0029733428558326265
+    ],
+    [
+     "ExternalRiskEstimate",
+     "MSinceMostRecentInqexcl7days",
+     0.0029050980681946067
+    ]
+   ],
+   "top_pairs_ebm": [
+    [
+     "ExternalRiskEstimate",
+     "NumSatisfactoryTrades",
+     0.00367536274492225
+    ],
+    [
+     "AverageMInFile",
+     "NetFractionRevolvingBurden",
+     0.002602161972108677
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "NetFractionRevolvingBurden",
+     0.0025225129530736783
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "MSinceMostRecentInqexcl7days",
+     0.0023029018289560865
+    ],
+    [
+     "ExternalRiskEstimate",
+     "MSinceMostRecentInqexcl7days",
+     0.001738013599690305
+    ]
+   ]
+  },
+  "failure": {
+   "PCE-HDMR": {
+    "disagree_by_conf_quintile": [
+     0.13126491646778043,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_of_disagreements_in_lowest_quintile": 1.0,
+    "mae_logit_special": 0.00024811087742801496,
+    "mae_logit_regular": 0.11674189465815059,
+    "frac_special": 0.05783938814531549,
+    "disagree_special": 0.0,
+    "disagree_regular": 0.027904616945712835
+   },
+   "EBM (GA2M)": {
+    "disagree_by_conf_quintile": [
+     0.0954653937947494,
+     0.0023923444976076554,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.975609756097561,
+    "mae_logit_special": 0.0018011279253767054,
+    "mae_logit_regular": 0.09726395750441078,
+    "frac_special": 0.05783938814531549,
+    "disagree_special": 0.0,
+    "disagree_regular": 0.020801623541349568
+   }
+  },
+  "tradeoff": {
+   "PCE-HDMR": [
+    {
+     "n_coef": 1,
+     "agreement": 0.8833652007648184,
+     "r2_logit": 0.6559117718985511,
+     "agreement_hard": 0.7135506003430532,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 2,
+     "agreement": 0.8905353728489483,
+     "r2_logit": 0.7382951868634481,
+     "agreement_hard": 0.7444253859348199,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 3,
+     "agreement": 0.892925430210325,
+     "r2_logit": 0.7746748535313278,
+     "agreement_hard": 0.7358490566037735,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 5,
+     "agreement": 0.9278202676864244,
+     "r2_logit": 0.872198074999671,
+     "agreement_hard": 0.79073756432247,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 10,
+     "agreement": 0.9603250478011472,
+     "r2_logit": 0.9336525487573987,
+     "agreement_hard": 0.8679245283018868,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 14,
+     "agreement": 0.9603250478011472,
+     "r2_logit": 0.9463505680733718,
+     "agreement_hard": 0.8662092624356775,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 22,
+     "agreement": 0.9603250478011472,
+     "r2_logit": 0.9620975962164345,
+     "agreement_hard": 0.8576329331046312,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 35,
+     "agreement": 0.9651051625239006,
+     "r2_logit": 0.9748233422130458,
+     "agreement_hard": 0.8747855917667239,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 57,
+     "agreement": 0.9674952198852772,
+     "r2_logit": 0.9813721685470362,
+     "agreement_hard": 0.8833619210977701,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 83,
+     "agreement": 0.97131931166348,
+     "r2_logit": 0.9845260291851008,
+     "agreement_hard": 0.8970840480274442,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 136,
+     "agreement": 0.9722753346080306,
+     "r2_logit": 0.9867181130069493,
+     "agreement_hard": 0.9005145797598628,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 213,
+     "agreement": 0.9737093690248566,
+     "r2_logit": 0.9876858248038966,
+     "agreement_hard": 0.9056603773584906,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "n_coef": 333,
+     "agreement": 0.9746653919694073,
+     "r2_logit": 0.9877144987945731,
+     "agreement_hard": 0.9090909090909091,
+     "frac_hard": 0.2786806883365201
+    }
+   ],
+   "EBM": [
+    {
+     "interactions": 0,
+     "n_components": 23,
+     "n_params": 1817,
+     "agreement": 0.9722753346080306,
+     "r2_logit": 0.980254606715202,
+     "agreement_hard": 0.9005145797598628,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "interactions": 3,
+     "n_components": 26,
+     "n_params": 10008,
+     "agreement": 0.9732313575525813,
+     "r2_logit": 0.9849833076744183,
+     "agreement_hard": 0.9039451114922813,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "interactions": 10,
+     "n_components": 33,
+     "n_params": 28936,
+     "agreement": 0.9804015296367112,
+     "r2_logit": 0.9905228199670955,
+     "agreement_hard": 0.9296740994854202,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "interactions": 30,
+     "n_components": 53,
+     "n_params": 61435,
+     "agreement": 0.98565965583174,
+     "r2_logit": 0.9924425596574639,
+     "agreement_hard": 0.9485420240137221,
+     "frac_hard": 0.2786806883365201
+    }
+   ],
+   "Tree": [
+    {
+     "depth": 2,
+     "n_leaves": 4,
+     "agreement": 0.9010516252390057,
+     "r2_logit": 0.7053279297391108,
+     "agreement_hard": 0.7495711835334476,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "depth": 3,
+     "n_leaves": 8,
+     "agreement": 0.9106118546845124,
+     "r2_logit": 0.7990270684238128,
+     "agreement_hard": 0.7684391080617495,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "depth": 4,
+     "n_leaves": 16,
+     "agreement": 0.9211281070745698,
+     "r2_logit": 0.8533454687333077,
+     "agreement_hard": 0.7684391080617495,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "depth": 6,
+     "n_leaves": 52,
+     "agreement": 0.9388145315487572,
+     "r2_logit": 0.9207976406659536,
+     "agreement_hard": 0.8044596912521441,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "depth": 8,
+     "n_leaves": 117,
+     "agreement": 0.9498087954110899,
+     "r2_logit": 0.9458346104144844,
+     "agreement_hard": 0.8284734133790738,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "depth": 10,
+     "n_leaves": 179,
+     "agreement": 0.9517208413001912,
+     "r2_logit": 0.9506445660141463,
+     "agreement_hard": 0.8353344768439108,
+     "frac_hard": 0.2786806883365201
+    },
+    {
+     "depth": 12,
+     "n_leaves": 214,
+     "agreement": 0.9517208413001912,
+     "r2_logit": 0.9515193459286535,
+     "agreement_hard": 0.8353344768439108,
+     "frac_hard": 0.2786806883365201
+    }
+   ]
+  },
+  "runtime_s": 183.7
+ },
+ {
+  "dataset": "fico",
+  "seed": 1,
+  "n_features": 23,
+  "n_train": 6275,
+  "n_val": 2092,
+  "n_test": 2092,
+  "teacher": {
+   "max_depth": 6,
+   "n_trees": 171,
+   "acc": 0.7294455066921606,
+   "auc": 0.8004734432234433
+  },
+  "students": {
+   "PCE-HDMR": {
+    "agreement": 0.9565009560229446,
+    "r2_logit": 0.9586705191511065,
+    "agreement_hard": 0.8669590643274854,
+    "frac_hard": 0.32695984703632885,
+    "acc": 0.7280114722753346,
+    "auc": 0.7981712454212453,
+    "n_coef": 415,
+    "n_components": 226,
+    "n_candidates": 851
+   },
+   "PCE (1st order)": {
+    "agreement": 0.9517208413001912,
+    "r2_logit": 0.9411609866492667,
+    "agreement_hard": 0.8567251461988304,
+    "frac_hard": 0.32695984703632885,
+    "acc": 0.7366156787762906,
+    "auc": 0.8000457875457876,
+    "n_coef": 80,
+    "n_components": 23,
+    "n_candidates": 92
+   },
+   "EBM (GA2M)": {
+    "agreement": 0.9612810707456979,
+    "r2_logit": 0.9620588949892073,
+    "agreement_hard": 0.881578947368421,
+    "frac_hard": 0.32695984703632885,
+    "acc": 0.732791586998088,
+    "auc": 0.8021547619047619,
+    "n_components": 33,
+    "n_params": 20554
+   },
+   "EBM (GAM)": {
+    "agreement": 0.9598470363288719,
+    "r2_logit": 0.9504202806978187,
+    "agreement_hard": 0.881578947368421,
+    "frac_hard": 0.32695984703632885,
+    "acc": 0.7284894837476099,
+    "auc": 0.8007637362637363,
+    "n_components": 23,
+    "n_params": 1806
+   },
+   "Tree d=4": {
+    "agreement": 0.8891013384321224,
+    "r2_logit": 0.8062691945733341,
+    "agreement_hard": 0.7266081871345029,
+    "frac_hard": 0.32695984703632885,
+    "acc": 0.6940726577437859,
+    "auc": 0.7642669413919414,
+    "n_leaves": 16
+   },
+   "Tree d=8": {
+    "agreement": 0.9153919694072657,
+    "r2_logit": 0.8863787740453973,
+    "agreement_hard": 0.7850877192982456,
+    "frac_hard": 0.32695984703632885,
+    "acc": 0.7060229445506692,
+    "auc": 0.7841625457875459,
+    "n_leaves": 132
+   }
+  },
+  "explanations": {
+   "global_": {
+    "pce_vs_ebm": {
+     "spearman": 0.8893280632411068,
+     "kendall": 0.7549407114624506,
+     "top5": 1.0,
+     "top10": 1.0
+    },
+    "pce_vs_shap": {
+     "spearman": 0.849802371541502,
+     "kendall": 0.6758893280632412,
+     "top5": 1.0,
+     "top10": 0.9
+    },
+    "ebm_vs_shap": {
+     "spearman": 0.9071146245059288,
+     "kendall": 0.7786561264822134,
+     "top5": 1.0,
+     "top10": 0.9
+    },
+    "pce_analytic_vs_empirical": {
+     "spearman": 0.9594861660079053,
+     "kendall": 0.8735177865612648,
+     "top5": 1.0,
+     "top10": 0.9
+    }
+   },
+   "local": {
+    "pce_vs_ebm": {
+     "cosine": 0.9229910367739419,
+     "topk": 0.8293333333333333
+    },
+    "pce_vs_shap": {
+     "cosine": 0.9056475881202284,
+     "topk": 0.7733333333333332
+    },
+    "ebm_vs_shap": {
+     "cosine": 0.9314222111195909,
+     "topk": 0.8146666666666665
+    }
+   },
+   "pce_dependence": {
+    "var_analytic": 0.8784605609697159,
+    "var_empirical": 1.6474771026517785,
+    "ratio": 0.5332156419993614,
+    "cov_share": 0.425446539607506
+   },
+   "pce_sum_S1": 0.8211812919504818,
+   "top_pairs_pce": [
+    [
+     "MSinceMostRecentDelq",
+     "MaxDelq2PublicRecLast12M",
+     0.02549571961134824
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "MSinceMostRecentDelq",
+     0.008711489811356514
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "MSinceMostRecentInqexcl7days",
+     0.005795988646577332
+    ],
+    [
+     "ExternalRiskEstimate",
+     "AverageMInFile",
+     0.005310443071121544
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "NetFractionRevolvingBurden",
+     0.00486395289410938
+    ]
+   ],
+   "top_pairs_ebm": [
+    [
+     "ExternalRiskEstimate",
+     "NumSatisfactoryTrades",
+     0.0038003100823705634
+    ],
+    [
+     "ExternalRiskEstimate",
+     "MSinceMostRecentInqexcl7days",
+     0.003755808336114675
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "MSinceMostRecentInqexcl7days",
+     0.0029161667724317535
+    ],
+    [
+     "NumInqLast6M",
+     "NetFractionRevolvingBurden",
+     0.002883930028910032
+    ],
+    [
+     "NumSatisfactoryTrades",
+     "MSinceMostRecentInqexcl7days",
+     0.002397555587886436
+    ]
+   ]
+  },
+  "failure": {
+   "PCE-HDMR": {
+    "disagree_by_conf_quintile": [
+     0.19809069212410502,
+     0.019138755980861243,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.9120879120879121,
+    "mae_logit_special": 0.0008681748333100314,
+    "mae_logit_regular": 0.21007620968486085,
+    "frac_special": 0.0607074569789675,
+    "disagree_special": 0.0,
+    "disagree_regular": 0.04631043256997455
+   },
+   "EBM (GA2M)": {
+    "disagree_by_conf_quintile": [
+     0.18138424821002386,
+     0.011961722488038277,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.9382716049382716,
+    "mae_logit_special": 0.005743350760024387,
+    "mae_logit_regular": 0.2001140966456693,
+    "frac_special": 0.0607074569789675,
+    "disagree_special": 0.0,
+    "disagree_regular": 0.04122137404580153
+   }
+  },
+  "runtime_s": 50.7
+ },
+ {
+  "dataset": "fico",
+  "seed": 2,
+  "n_features": 23,
+  "n_train": 6275,
+  "n_val": 2092,
+  "n_test": 2092,
+  "teacher": {
+   "max_depth": 3,
+   "n_trees": 371,
+   "acc": 0.7160611854684512,
+   "auc": 0.7983864468864469
+  },
+  "students": {
+   "PCE-HDMR": {
+    "agreement": 0.9655831739961759,
+    "r2_logit": 0.9764770475498807,
+    "agreement_hard": 0.8883720930232558,
+    "frac_hard": 0.3083173996175908,
+    "acc": 0.7112810707456979,
+    "auc": 0.7993250915750916,
+    "n_coef": 415,
+    "n_components": 228,
+    "n_candidates": 851
+   },
+   "PCE (1st order)": {
+    "agreement": 0.9593690248565966,
+    "r2_logit": 0.9632555808188774,
+    "agreement_hard": 0.8728682170542635,
+    "frac_hard": 0.3083173996175908,
+    "acc": 0.7088910133843213,
+    "auc": 0.797297619047619,
+    "n_coef": 80,
+    "n_components": 23,
+    "n_candidates": 92
+   },
+   "EBM (GA2M)": {
+    "agreement": 0.9722753346080306,
+    "r2_logit": 0.98277123091976,
+    "agreement_hard": 0.9100775193798449,
+    "frac_hard": 0.3083173996175908,
+    "acc": 0.7179732313575525,
+    "auc": 0.7984761904761903,
+    "n_components": 33,
+    "n_params": 22978
+   },
+   "EBM (GAM)": {
+    "agreement": 0.9655831739961759,
+    "r2_logit": 0.973059893115594,
+    "agreement_hard": 0.8945736434108527,
+    "frac_hard": 0.3083173996175908,
+    "acc": 0.7112810707456979,
+    "auc": 0.7973049450549451,
+    "n_components": 23,
+    "n_params": 1795
+   },
+   "Tree d=4": {
+    "agreement": 0.9130019120458891,
+    "r2_logit": 0.8205790058276516,
+    "agreement_hard": 0.7736434108527132,
+    "frac_hard": 0.3083173996175908,
+    "acc": 0.7074569789674953,
+    "auc": 0.7634826007326007,
+    "n_leaves": 16
+   },
+   "Tree d=8": {
+    "agreement": 0.9302103250478011,
+    "r2_logit": 0.9105894823478977,
+    "agreement_hard": 0.8,
+    "frac_hard": 0.3083173996175908,
+    "acc": 0.7084130019120459,
+    "auc": 0.7826717032967033,
+    "n_leaves": 119
+   }
+  },
+  "explanations": {
+   "global_": {
+    "pce_vs_ebm": {
+     "spearman": 0.9258893280632412,
+     "kendall": 0.8023715415019763,
+     "top5": 0.8,
+     "top10": 1.0
+    },
+    "pce_vs_shap": {
+     "spearman": 0.9090909090909092,
+     "kendall": 0.7865612648221344,
+     "top5": 1.0,
+     "top10": 1.0
+    },
+    "ebm_vs_shap": {
+     "spearman": 0.8863636363636364,
+     "kendall": 0.7470355731225297,
+     "top5": 0.8,
+     "top10": 1.0
+    },
+    "pce_analytic_vs_empirical": {
+     "spearman": 0.9950592885375494,
+     "kendall": 0.9604743083003953,
+     "top5": 1.0,
+     "top10": 0.9
+    }
+   },
+   "local": {
+    "pce_vs_ebm": {
+     "cosine": 0.9368532191955128,
+     "topk": 0.7656666666666666
+    },
+    "pce_vs_shap": {
+     "cosine": 0.9496102414491823,
+     "topk": 0.796
+    },
+    "ebm_vs_shap": {
+     "cosine": 0.9720910419124767,
+     "topk": 0.8623333333333333
+    }
+   },
+   "pce_dependence": {
+    "var_analytic": 0.9919835359467792,
+    "var_empirical": 1.6898150878269356,
+    "ratio": 0.5870367373879043,
+    "cov_share": 0.40109147138203805
+   },
+   "pce_sum_S1": 0.9082037357410047,
+   "top_pairs_pce": [
+    [
+     "ExternalRiskEstimate",
+     "AverageMInFile",
+     0.010054899704641743
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "NetFractionRevolvingBurden",
+     0.005522196113968062
+    ],
+    [
+     "MSinceMostRecentDelq",
+     "MaxDelq2PublicRecLast12M",
+     0.005264119335603234
+    ],
+    [
+     "NumInqLast6M",
+     "NumInqLast6Mexcl7days",
+     0.003384148683390754
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "NumRevolvingTradesWBalance",
+     0.002959355380409991
+    ]
+   ],
+   "top_pairs_ebm": [
+    [
+     "PercentTradesNeverDelq",
+     "NetFractionRevolvingBurden",
+     0.0036126751505262053
+    ],
+    [
+     "ExternalRiskEstimate",
+     "AverageMInFile",
+     0.0035251317714272263
+    ],
+    [
+     "ExternalRiskEstimate",
+     "NumSatisfactoryTrades",
+     0.0030795515654166083
+    ],
+    [
+     "PercentTradesNeverDelq",
+     "MSinceMostRecentInqexcl7days",
+     0.0018681244732084794
+    ],
+    [
+     "AverageMInFile",
+     "PercentTradesNeverDelq",
+     0.0008421583939614613
+    ]
+   ]
+  },
+  "failure": {
+   "PCE-HDMR": {
+    "disagree_by_conf_quintile": [
+     0.16945107398568018,
+     0.0023923444976076554,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_of_disagreements_in_lowest_quintile": 0.9861111111111112,
+    "mae_logit_special": 6.22439490499671e-05,
+    "mae_logit_regular": 0.1610022211964506,
+    "frac_special": 0.055449330783938815,
+    "disagree_special": 0.0,
+    "disagree_regular": 0.03643724696356275
+   },
+   "EBM (GA2M)": {
+    "disagree_by_conf_quintile": [
+     0.13842482100238662,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share_of_disagreements_in_lowest_quintile": 1.0,
+    "mae_logit_special": 0.002646368592604753,
+    "mae_logit_regular": 0.136046706904128,
+    "frac_special": 0.055449330783938815,
+    "disagree_special": 0.0,
+    "disagree_regular": 0.029352226720647773
+   }
+  },
+  "runtime_s": 67.7
+ }
+]

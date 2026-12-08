@@ -1,0 +1,128 @@
+\section*{Part A --- Literature Review}
+\addcontentsline{toc}{section}{Part A}
+
+\paragraph{From compression to transparent students.}
+The idea of training a second model on the outputs of a first one predates the name ``knowledge
+distillation''. \citet{bucilua2006} compressed large ensembles into single networks by labelling
+extra (partly synthetic) inputs with the ensemble's predictions and fitting the small model to
+those labels. A decade earlier, \citet{craven1995} had used the same mechanism for a different
+purpose: TREPAN queried a trained network to grow a decision tree, and measured success by
+\emph{fidelity} (agreement with the network) rather than accuracy. These two lines differ in what
+the student is for. In compression the student only has to predict well. In TREPAN-style
+extraction the student is the explanation, so its form matters as much as its fit. The same
+tension later appears as a disagreement in the interpretability literature. \citet{rudin2019}
+argues that explaining a black box after the fact is the wrong goal in high-stakes settings, and
+that one should train an interpretable model directly. Distilling into a transparent student lies
+between these positions. The final model is interpretable by construction, but it is a model
+\emph{of the teacher}, so the trust one can place in it is bounded by its fidelity.
+
+\citet{tan2018} make this compromise explicit. In Distill-and-Compare they distil black-box risk
+scores into additive models with pairwise interactions (GA$^2$M, \citealp{lou2013}). They then
+compare the student with an additive model trained on the true labels to audit what the black
+box has learned. Their students are piecewise-constant shape functions learned by boosting.
+These are flexible, but they carry no closed-form variance decomposition, so importances must be
+estimated from data. \citet{stanton2021} add an important warning from the deep-learning side:
+students often fail to match their teachers even when they have enough capacity. How closely they
+match depends strongly on which inputs are used for distillation. Fidelity must therefore be
+measured, not assumed, and it is a property of the distillation data as much as of the student
+class.
+
+\paragraph{Functional decomposition and global sensitivity analysis.}
+HDMR \citep{rabitz1999} and the Sobol' decomposition \citep{sobol2001} write a square-integrable
+function as a sum of a constant, main effects and interaction components. When the inputs are
+independent, these components are mutually orthogonal and the output variance splits exactly
+into Sobol' indices. \citet{sudret2008} showed that with a PCE built from polynomials orthonormal
+under the input distribution, the indices follow directly from sums of squared coefficients. No
+Monte Carlo estimation is needed. This is the property the project wants from a student.
+Practical PCE in many dimensions depends on sparsity. \citet{blatman2011} select basis terms with
+least-angle regression, and \citet{luthen2021} survey and benchmark the many sparse solvers that followed. Two developments move PCE closer to machine learning. The arbitrary PCE of
+\citet{oladyshkin2012} builds the orthonormal basis from data moments instead of a known
+parametric distribution. \citet{torre2019} show that a data-driven PCE is competitive with
+standard regressors on real data. In parallel, HDMR has been used as an explanatory tool in remote
+sensing. \citet{taskin2017} rank hyperspectral bands by HDMR sensitivity for feature selection,
+and \citet{taskin2022} combine first-order HDMR terms with graph embedding. Both treat HDMR
+first-order terms as a global importance measure, which is the same role the distilled PCE student
+plays here.
+
+All of these results assume independent inputs, and tabular data rarely satisfy that assumption.
+\citet{hooker2007} shows that with dependent inputs the standard decomposition evaluates the
+function where there are no data. He proposes a generalised functional ANOVA with hierarchical
+orthogonality instead. \citet{li2010} split each component's contribution into a structural
+(variance) part and a correlative (covariance) part. \citet{mara2021} derive PCE-based indices for
+dependent inputs. These works come from uncertainty quantification, where the input distribution
+is a modelling choice. In distillation it is the empirical data distribution, and the student is
+also used off that distribution whenever the basis is a tensor product.
+
+\paragraph{Connecting decomposition to post-hoc attribution.}
+Additive attributions such as SHAP \citep{lundberg2017}, with exact TreeSHAP for tree ensembles
+\citep{lundberg2020}, are the post-hoc baseline against which a decomposable student will be
+judged. The two families are formally related. \citet{owen2014} links Sobol' indices to Shapley
+values. \citet{hiabu2023} prove that interventional SHAP values equal a weighted sum of
+functional-decomposition components, each component split equally among its features. A
+decomposable student therefore yields SHAP-like local explanations for free. \citet{palar2023}
+go the other way and apply SHAP to an existing PCE to make its interactions visible.
+
+\paragraph{Evaluating explanations.}
+Whether such explanations can be trusted is a separate question. \citet{nauta2023} review how
+XAI is evaluated and find that about one in three papers relies only on anecdotal evidence. Quantitative measures of
+correctness (faithfulness to the model) and consistency are reported far less often.
+\citet{krishna2024} document the ``disagreement problem'': popular explainers frequently rank
+features differently for the same prediction, and practitioners lack a principled way to decide
+between them. \citet{hooker2021} identify one cause. Permutation-based and interventional
+importances force the model to extrapolate into regions without data, so with correlated features
+they describe the model off the data manifold. This is the same mechanism that breaks
+independence-based Sobol' indices above, which suggests that disagreement between a PCE student
+and a post-hoc explainer is partly a dependence problem and not only an estimation problem.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Key studies compared on the criteria that matter for distilling into a decomposable student.
+\checkmark{} = yes, -- = no, (\checkmark) = partially.}
+\label{tab:lit}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.0cm}cccccc}
+\toprule
+Study & Model / explanation & Distils a & Interactions & Analytic & Handles & Fidelity / & Real tabular \\
+ & form & teacher & & importance & dependence & expl.\ eval. & classif. \\
+\midrule
+\citet{craven1995}     & decision tree           & \checkmark & \checkmark & -- & -- & fidelity & \checkmark \\
+\citet{bucilua2006}    & small neural net        & \checkmark & \checkmark & -- & -- & accuracy & \checkmark \\
+\citet{lou2013}        & GA$^2$M (boosted bins)  & -- & pairs & -- & -- & accuracy & \checkmark \\
+\citet{tan2018}        & GA$^2$M student         & \checkmark & pairs & -- & -- & fidelity & \checkmark \\
+\citet{stanton2021}    & neural net              & \checkmark & \checkmark & -- & -- & fidelity & -- \\
+\citet{sudret2008}     & PCE $\to$ Sobol'        & (\checkmark)$^a$ & \checkmark & \checkmark & -- & index error & -- \\
+\citet{torre2019}      & data-driven PCE         & -- & \checkmark & \checkmark & (\checkmark)$^b$ & accuracy & regression \\
+\citet{taskin2017}     & HDMR 1st order          & -- & -- & \checkmark & -- & selection acc. & -- \\
+\citet{mara2021}       & PCE, dependent inputs   & (\checkmark)$^a$ & \checkmark & \checkmark & \checkmark & index error & -- \\
+\citet{hiabu2023}      & fANOVA of trees $\to$ SHAP & -- & \checkmark & \checkmark & (\checkmark) & -- & \checkmark \\
+\citet{krishna2024}    & post-hoc explainers     & -- & -- & -- & -- & agreement & \checkmark \\
+This work              & sparse PCE-HDMR vs.\ GA$^2$M & \checkmark & pairs & \checkmark & diagnosed & fidelity + agreement & \checkmark \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize $^a$ surrogate of a simulator, not of a learned model. $^b$ dependence handled through a copula.}
+\end{table}
+
+\paragraph{Open problems.}
+Two questions follow from the review, and neither is answered by existing work.
+
+\emph{(1) Which variance decomposition should a distilled PCE report when the inputs are
+dependent?} Sudret's analytic indices are exact only under independence. The dependent-input
+methods \citep{li2010,mara2021} were built for uncertainty quantification, where the input law is
+specified and the model is evaluated wherever it is needed. In distillation, the student is fitted
+on the empirical data, the teacher is unreliable off the data manifold \citep{hooker2021}, and the
+tensor-product basis is no longer orthogonal. As a result, $\sum c_\alpha^2$ is no longer the
+variance of the student on real data. No study measures how large this gap is for distilled
+students, or how the choice of distillation data trades fidelity on the manifold against
+interpretable indices. Possible choices include real samples only, samples from the product of
+marginals, or generative augmentation as in \citet{bucilua2006}. Our experiments show that the
+gap is far from negligible (Section~B.4).
+
+\emph{(2) When does high predictive fidelity imply faithful explanations?} The distillation
+literature measures fidelity on outputs \citep{craven1995,tan2018,stanton2021}. The evaluation
+literature measures agreement between explanations without a ground truth \citep{nauta2023,krishna2024}.
+Nothing links the two. With correlated features, two students can match the teacher equally well
+while distributing variance across features differently, because the decomposition is not
+identifiable from data. \citet{hiabu2023} provide a ground-truth decomposition for tree models,
+but only for the teacher, not for how a student inherits it. A bound or test that relates output
+fidelity to explanation fidelity, for example in terms of the dependence between features, is
+missing. Without it, a high-fidelity student cannot be used to certify its own Sobol' indices.

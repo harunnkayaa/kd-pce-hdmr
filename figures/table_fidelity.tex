@@ -1,0 +1,20 @@
+\begin{tabular}{lrcccc}\toprule
+Student & Size & Agreement & Agr. (hard) & $R^2$ (log-odds) & AUC vs.\ $y$ \\ \midrule
+\multicolumn{6}{l}{\textit{FICO HELOC (d=23)}}\\
+Teacher (XGBoost) & 255 trees & -- & -- & -- & 0.799{\scriptsize$\pm$0.001} \\
+PCE-HDMR & 394 coef. & 0.965{\scriptsize$\pm$0.007} & 0.887{\scriptsize$\pm$0.016} & 0.974{\scriptsize$\pm$0.012} & 0.799{\scriptsize$\pm$0.001} \\
+PCE (1st order) & 78 coef. & 0.958{\scriptsize$\pm$0.005} & 0.867{\scriptsize$\pm$0.007} & 0.960{\scriptsize$\pm$0.015} & 0.799{\scriptsize$\pm$0.001} \\
+EBM (GA2M) & 24156 bins & 0.971{\scriptsize$\pm$0.008} & 0.907{\scriptsize$\pm$0.020} & 0.978{\scriptsize$\pm$0.012} & 0.800{\scriptsize$\pm$0.002} \\
+EBM (GAM) & 1806 bins & 0.966{\scriptsize$\pm$0.005} & 0.892{\scriptsize$\pm$0.008} & 0.968{\scriptsize$\pm$0.013} & 0.799{\scriptsize$\pm$0.001} \\
+Tree d=4 & 16 leaves & 0.908{\scriptsize$\pm$0.014} & 0.756{\scriptsize$\pm$0.021} & 0.827{\scriptsize$\pm$0.020} & 0.766{\scriptsize$\pm$0.003} \\
+Tree d=8 & 123 leaves & 0.932{\scriptsize$\pm$0.014} & 0.805{\scriptsize$\pm$0.018} & 0.914{\scriptsize$\pm$0.024} & 0.784{\scriptsize$\pm$0.001} \\
+\midrule
+\multicolumn{6}{l}{\textit{Diabetes readmission (d=150)}}\\
+Teacher (XGBoost) & 601 trees & -- & -- & -- & 0.686{\scriptsize$\pm$0.003} \\
+PCE-HDMR & 403 coef. & 0.924{\scriptsize$\pm$0.008} & 0.876{\scriptsize$\pm$0.014} & 0.917{\scriptsize$\pm$0.022} & 0.680{\scriptsize$\pm$0.002} \\
+PCE (1st order) & 142 coef. & 0.905{\scriptsize$\pm$0.008} & 0.847{\scriptsize$\pm$0.013} & 0.866{\scriptsize$\pm$0.017} & 0.673{\scriptsize$\pm$0.003} \\
+EBM (GA2M) & 1677 bins & 0.920{\scriptsize$\pm$0.013} & 0.871{\scriptsize$\pm$0.021} & 0.918{\scriptsize$\pm$0.019} & 0.678{\scriptsize$\pm$0.003} \\
+EBM (GAM) & 834 bins & 0.910{\scriptsize$\pm$0.011} & 0.855{\scriptsize$\pm$0.018} & 0.882{\scriptsize$\pm$0.021} & 0.674{\scriptsize$\pm$0.003} \\
+Tree d=4 & 16 leaves & 0.855{\scriptsize$\pm$0.009} & 0.778{\scriptsize$\pm$0.015} & 0.678{\scriptsize$\pm$0.017} & 0.647{\scriptsize$\pm$0.003} \\
+Tree d=8 & 160 leaves & 0.872{\scriptsize$\pm$0.010} & 0.798{\scriptsize$\pm$0.016} & 0.796{\scriptsize$\pm$0.014} & 0.661{\scriptsize$\pm$0.002} \\
+\bottomrule\end{tabular}
